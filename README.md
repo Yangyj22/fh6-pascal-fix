@@ -2,7 +2,7 @@
 
 《极限竞速：地平线6》NVIDIA Pascal（GTX 10 系）阳光与动态阴影修复的官方网站（静态站）。
 
-- 设计：液态玻璃（Liquid Glass）× Microsoft Fluent 风格，纯 HTML / CSS / JS，无外部依赖
+- 设计：Apple 风格（干净留白、毛玻璃导航、渐变大标题、圆角卡片），纯 HTML / CSS / JS，无外部依赖
 - 在线地址：GitHub Pages
 - 页面内容：问题说明 / 修复原理 / 下载 / 安装与验证 / 性能优化 / 实测记录 / 更新日志 / FAQ
 
@@ -10,7 +10,7 @@
 
 ```
 index.html      首页
-styles.css      液态玻璃 Fluent 主题
+styles.css      Apple 风格主题
 app.js          对比滑块、滚动显现、数字动画、复制按钮
 assets/         favicon 与预览截图
 downloads/      修复包 FH6-Pascal-Fix.zip 与完整说明 README-zh.md
