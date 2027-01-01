@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FH6 Pascal Fix — 极限竞速：地平线6 GTX 10 系光影修复</title>
+<meta name="description" content="《极限竞速：地平线6》Pascal（GTX 10 系）阳光与动态阴影修复。外置启动器，零改动游戏目录。">
+<meta name="theme-color" content="#eaf1fb">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="liquid-bg" aria-hidden="true">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span><span class="blob b5"></span>
+  <span class="grain"></span>
+</div>
+
+<div class="announce">
+  <span class="pill">NEW</span>
+  <span>v1.1 已发布：外置启动器方案 · 实测 26/26 阴影着色器改写成功 · 游戏目录零改动</span>
+  <a href="#download">立即下载 →</a>
+</div>
+
+<header class="nav" id="top">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="FH6 Pascal Fix 首页">
+      <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4ea1ff"/><stop offset="1" stop-color="#0067c0"/></linearGradient></defs>
+        <circle cx="20" cy="20" r="8" fill="url(#lg)"/>
+        <g stroke="url(#lg)" stroke-width="2.6" stroke-linecap="round">
+          <path d="M20 3v5"/><path d="M20 32v5"/><path d="M3 20h5"/><path d="M32 20h5"/>
+          <path d="M8 8l3.6 3.6"/><path d="M28.4 28.4L32 32"/><path d="M32 8l-3.6 3.6"/><path d="M11.6 28.4L8 32"/>
+        </g>
+      </svg>
+      <span class="brand-text">FH6 <b>PASCAL FIX</b></span>
+    </a>
+    <nav class="links" aria-label="主导航">
+      <a href="#problem">问题</a>
+      <a href="#how">原理</a>
+      <a href="#download">下载</a>
+      <a href="#docs">文档</a>
+      <a href="#performance">性能</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-sm" href="#download">下载 v1.1</a>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-copy" data-reveal>
+      <div class="eyebrow"><span class="dot"></span> Forza Horizon 6 · Pascal (GTX 10 系) 光影修复</div>
+      <h1>让 GTX 10 系<br><span class="grad">重新看见阳光。</span></h1>
+      <p class="lead">
+        修复《极限竞速：地平线6》在 NVIDIA Pascal 显卡上“永远阴天”的光照缺陷。
+        外置启动器在游戏进程内改写 26 个阴影遮罩着色器，<b>不新增、不修改、不删除游戏目录里的任何文件</b>。
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-lg" href="downloads/FH6-Pascal-Fix.zip" download>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
+          下载修复包 <span class="btn-meta">v1.1 · 10.3 MB</span>
+        </a>
+        <a class="btn btn-ghost btn-lg" href="#docs">查看使用说明</a>
+      </div>
+      <div class="badges">
+        <span class="badge good">✔ 实测通过 GTX 1050 Ti</span>
+        <span class="badge">Windows 10 / 11 x64</span>
+        <span class="badge">Steam 版 6.483+</span>
+        <span class="badge">MIT 开源代理</span>
+      </div>
+    </div>
+
+    <div class="hero-visual" data-reveal>
+      <div class="compare" id="compare" style="--pos:52%">
+        <div class="scene before" aria-hidden="true">
+          <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c8894"/><stop offset="1" stop-color="#b9c1c8"/></linearGradient>
+              <linearGradient id="roadB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a636d"/><stop offset="1" stop-color="#3d444c"/></linearGradient>
+            </defs>
+            <rect width="640" height="400" fill="url(#skyB)"/>
+            <ellipse cx="140" cy="70" rx="120" ry="30" fill="#9aa5ae" opacity=".7"/>
+            <ellipse cx="470" cy="50" rx="150" ry="34" fill="#a3adb5" opacity=".65"/>
+            <ellipse cx="330" cy="96" rx="200" ry="36" fill="#8f9aa4" opacity=".55"/>
+            <path d="M0 250 L120 150 L200 205 L310 120 L420 210 L520 150 L640 235 L640 300 L0 300 Z" fill="#66717c"/>
+            <path d="M0 272 L150 205 L260 260 L380 190 L520 262 L640 232 L640 320 L0 320 Z" fill="#525c66"/>
+            <rect y="300" width="640" height="100" fill="url(#roadB)"/>
+            <rect y="296" width="640" height="6" fill="#6b747d"/>
+            <g fill="#c9d0d6"><rect x="20" y="352" width="50" height="5" rx="2"/><rect x="130" y="352" width="50" height="5" rx="2"/><rect x="240" y="352" width="50" height="5" rx="2"/><rect x="350" y="352" width="50" height="5" rx="2"/><rect x="460" y="352" width="50" height="5" rx="2"/><rect x="570" y="352" width="50" height="5" rx="2"/></g>
+            <g transform="translate(190,268)">
+              <path d="M10 52 C28 34 70 30 108 30 L214 32 C250 34 280 42 300 52 L306 66 L4 66 Z" fill="#3d454d"/>
+              <path d="M84 31 C104 6 150 2 186 10 L216 32 Z" fill="#4a535c"/>
+              <path d="M100 30 C116 14 144 11 168 15 L188 30 Z" fill="#6d7882" opacity=".8"/>
+              <circle cx="68" cy="70" r="18" fill="#1f2429"/><circle cx="68" cy="70" r="8" fill="#59626b"/>
+              <circle cx="244" cy="70" r="18" fill="#1f2429"/><circle cx="244" cy="70" r="8" fill="#59626b"/>
+              <rect x="4" y="64" width="302" height="8" rx="3" fill="#2b3137"/>
+            </g>
+            <g fill="#5f6a74"><path d="M540 300 L552 220 L560 220 L572 300 Z"/><ellipse cx="556" cy="200" rx="40" ry="42"/></g>
+            <g fill="#4e5862"><path d="M48 300 L58 232 L66 232 L76 300 Z"/><ellipse cx="62" cy="214" rx="34" ry="36"/></g>
+            <rect width="640" height="400" fill="#8b95a0" opacity=".16"/>
+          </svg>
+        </div>
+        <div class="scene after" aria-hidden="true">
+          <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f4f9a"/><stop offset=".55" stop-color="#ff9b42"/><stop offset="1" stop-color="#ffd88a"/></linearGradient>
+              <radialGradient id="sunA" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d8"/><stop offset=".35" stop-color="#ffd166"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
+              <linearGradient id="roadA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c5348"/><stop offset="1" stop-color="#2b2622"/></linearGradient>
+              <linearGradient id="mtA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4a64"/><stop offset="1" stop-color="#c46a3a"/></linearGradient>
+              <linearGradient id="carA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffb347"/><stop offset=".5" stop-color="#ff6a1f"/><stop offset="1" stop-color="#c2340f"/></linearGradient>
+            </defs>
+            <rect width="640" height="400" fill="url(#skyA)"/>
+            <circle cx="468" cy="150" r="150" fill="url(#sunA)"/>
+            <circle cx="468" cy="150" r="44" fill="#fff3cf"/>
+            <g stroke="#ffd88a" stroke-width="3" stroke-linecap="round" opacity=".55">
+              <path d="M468 58v-22"/><path d="M468 246v22"/><path d="M376 150h-24"/><path d="M560 150h24"/>
+              <path d="M404 86l-16-16"/><path d="M532 214l16 16"/><path d="M532 86l16-16"/><path d="M404 214l-16 16"/>
+            </g>
+            <ellipse cx="150" cy="82" rx="110" ry="20" fill="#ffb56b" opacity=".55"/>
+            <ellipse cx="540" cy="70" rx="120" ry="18" fill="#ffd9a0" opacity=".45"/>
+            <path d="M0 250 L120 150 L200 205 L310 120 L420 210 L520 150 L640 235 L640 300 L0 300 Z" fill="url(#mtA)"/>
+            <path d="M0 272 L150 205 L260 260 L380 190 L520 262 L640 232 L640 320 L0 320 Z" fill="#5a2e3a" opacity=".92"/>
+            <path d="M310 120 L338 152 L300 170 L282 150 Z" fill="#ffe7c2" opacity=".85"/>
+            <rect y="300" width="640" height="100" fill="url(#roadA)"/>
+            <rect y="296" width="640" height="6" fill="#ffb347"/>
+            <g fill="#ffe7c2"><rect x="20" y="352" width="50" height="5" rx="2"/><rect x="130" y="352" width="50" height="5" rx="2"/><rect x="240" y="352" width="50" height="5" rx="2"/><rect x="350" y="352" width="50" height="5" rx="2"/><rect x="460" y="352" width="50" height="5" rx="2"/><rect x="570" y="352" width="50" height="5" rx="2"/></g>
+            <ellipse cx="366" cy="352" rx="190" ry="16" fill="#120d0a" opacity=".55"/>
+            <g transform="translate(190,268)">
+              <path d="M10 52 C28 34 70 30 108 30 L214 32 C250 34 280 42 300 52 L306 66 L4 66 Z" fill="url(#carA)"/>
+              <path d="M84 31 C104 6 150 2 186 10 L216 32 Z" fill="#ffd9a3"/>
+              <path d="M100 30 C116 14 144 11 168 15 L188 30 Z" fill="#2b3a55"/>
+              <path d="M168 15 L188 30 L206 31 L200 14 Z" fill="#9fc2ef" opacity=".8"/>
+              <circle cx="68" cy="70" r="18" fill="#141414"/><circle cx="68" cy="70" r="8" fill="#d9d2c6"/>
+              <circle cx="244" cy="70" r="18" fill="#141414"/><circle cx="244" cy="70" r="8" fill="#d9d2c6"/>
+              <rect x="4" y="64" width="302" height="8" rx="3" fill="#1a0f08"/>
+              <rect x="288" y="52" width="16" height="7" rx="2" fill="#fff3cf"/>
+            </g>
+            <g fill="#3a2130"><path d="M540 300 L552 220 L560 220 L572 300 Z"/><ellipse cx="556" cy="200" rx="40" ry="42"/></g>
+            <ellipse cx="560" cy="320" rx="52" ry="10" fill="#120d0a" opacity=".5"/>
+            <g fill="#2f1b28"><path d="M48 300 L58 232 L66 232 L76 300 Z"/><ellipse cx="62" cy="214" rx="34" ry="36"/></g>
+            <ellipse cx="66" cy="320" rx="46" ry="10" fill="#120d0a" opacity=".5"/>
+          </svg>
+        </div>
+        <span class="tag tag-before">修复前 · 永远阴天</span>
+        <span class="tag tag-after">修复后 · 阳光 + 动态阴影</span>
+        <div class="handle" aria-hidden="true"><span></span></div>
+        <input type="range" id="compareRange" min="0" max="100" value="52" aria-label="拖动对比修复前后画面">
+      </div>
+      <p class="visual-caption">拖动中间滑块对比 · 示意图（实际效果取决于天气、时间与画质设置）</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stats-inner">
+    <div class="stat" data-reveal><div class="num" data-count="2295">0</div><div class="lbl">游戏着色器全量普查（SM 6.6）</div></div>
+    <div class="stat" data-reveal><div class="num" data-count="64">0</div><div class="lbl">含 SV_ShadingRate 输入的着色器</div></div>
+    <div class="stat" data-reveal><div class="num" data-count="26">0</div><div class="lbl">阴影遮罩像素着色器改写成功</div></div>
+    <div class="stat" data-reveal><div class="num" data-count="0">0</div><div class="lbl">游戏目录文件被新增 / 修改 / 删除</div></div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="section" id="problem">
+  <div class="section-head" data-reveal>
+    <div class="kicker">01 · 问题</div>
+    <h2>为什么 10 系显卡的 FH6 <span class="grad">永远像阴天</span></h2>
+    <p class="sub">不是天气系统坏了，而是游戏把阳光与阴影的“开关”交给了一项 Pascal 硬件不支持的图形特性。</p>
+  </div>
+  <div class="grid-3">
+    <article class="card" data-reveal>
+      <div class="ico">☀</div>
+      <h3>阴影遮罩着色器读取 VRS</h3>
+      <p>游戏有 26 个阴影遮罩 / 阴影衰减像素着色器（<code>ImageProcessor_ShadowMask*</code>，含 PCSS、Temporal、BlockerSearch 等变体）在输入签名里读取 <code>SV_ShadingRate</code>。</p>
+    </article>
+    <article class="card" data-reveal>
+      <div class="ico">▦</div>
+      <h3>Pascal 不支持 VRS</h3>
+      <p>可变速率着色（Variable Rate Shading）从图灵架构（RTX 20 / GTX 16）才被支持。GTX 10 系的 Pascal 没有这项能力，着色器在驱动里无法按预期执行。</p>
+    </article>
+    <article class="card" data-reveal>
+      <div class="ico">⛅</div>
+      <h3>结果：直射光与动态阴影整体丢失</h3>
+      <p>阴影遮罩失效后，太阳直射光、车辆与建筑的投影都渲染不出来，画面像被一层灰色阴天罩住——这就是你看到的现象。</p>
+    </article>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="section alt" id="how">
+  <div class="section-head" data-reveal>
+    <div class="kicker">02 · 修复原理</div>
+    <h2>把 <code>SV_ShadingRate</code> 的读取，<span class="grad">改写为 1×1</span></h2>
+    <p class="sub">1×1 就是“每个像素都按正常速率着色”的标准行为。着色器其余逻辑一行不改，改好的 DXIL 交给驱动，并由 DirectX Shader Compiler 重新校验签名。</p>
+  </div>
+  <div class="how-grid">
+    <ol class="steps" data-reveal>
+      <li><span class="n">1</span><div><h4>正常启动游戏</h4><p><code>FH6PascalFix.exe</code> 像 Steam 一样正常拉起 <code>forzahorizon6.exe</code>：不挂调试器、不改入口代码、不改 exe。</p></div></li>
+      <li><span class="n">2</span><div><h4>加载器完成后立即注入</h4><p>把本文件夹的 <code>d3d12.dll</code> 代理加载进游戏进程（约 0.1 秒），只重定向进程内存里的 4 个 D3D12 导入指针。</p></div></li>
+      <li><span class="n">3</span><div><h4>管线创建时改写着色器</h4><p>代理挂钩 <code>CreateGraphicsPipelineState</code> / <code>CreatePipelineState</code> / 管线库加载；遇到读取 <code>SV_ShadingRate</code> 的像素着色器，用 DXC 1.9.2609 反汇编 → 改写 → 重新组装并校验。</p></div></li>
+      <li><span class="n">4</span><div><h4>缓存复用</h4><p>改写好的 <code>.dxil</code> 缓存到本文件夹 <code>d3d12_proxy_replace\</code>，下次直接命中，不再卡顿。</p></div></li>
+    </ol>
+    <div class="terminal" data-reveal>
+      <div class="term-bar"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span><span class="term-title">d3d12_proxy.log · 首次启动实测节选</span></div>
+      <pre><code><span class="c-dim">d3d12_proxy init: real d3d12 ... installHooks=1 ... autoPatch=1 cachePatches=1</span>
+<span class="c-ok">D3D12CreateDevice -&gt; 0x00000000 (riid {189819f1-...})</span>
+<span class="c-dim">patched vtable ... slot 10 ...  slot 44 ...  slot 47 ...</span>
+<span class="c-ok">device hooks installed (device ...)</span>
+<span class="c-dim">first call: CreateGraphicsPipelineState</span>
+<span class="c-ok">AutoPatch: DXC initialized from ...\dxcompiler.dll</span>
+<span class="c-ok">AutoPatch: replaced 1 SV_ShadingRate load(s) with 1x1</span>
+<span class="c-ok">pixel shader 03f50fd5... auto-patched and cached=1</span>
+<span class="c-ok">pixel shader 03f50fd5... reads SV_ShadingRate; replacement FOUND</span>
+<span class="c-dim">...（共 26 个阴影遮罩着色器逐一命中，0 个跳过）</span></pre>
+    </div>
+  </div>
+  <div class="zero-grid">
+    <div class="zero-card" data-reveal>
+      <h3>我们写了什么</h3>
+      <ul class="tick">
+        <li><code>FH6PascalFix.exe</code> 外置启动器</li>
+        <li><code>d3d12.dll</code> 着色器修复代理（上游 v0.1.0）</li>
+        <li><code>dxcompiler.dll</code> + <code>dxil.dll</code>（DXC 1.9.2609.5）</li>
+        <li>日志与 <code>d3d12_proxy_replace\</code> 缓存</li>
+      </ul>
+    </div>
+    <div class="zero-card danger" data-reveal>
+      <h3>游戏目录：零触碰</h3>
+      <ul class="cross">
+        <li>不新增 <code>d3d12.dll</code> / 不改系统 <code>d3d12.dll</code></li>
+        <li>不修改 <code>forzahorizon6.exe</code>（SHA1 与 Steam 清单一致）</li>
+        <li>不改 <code>media\ShadersDXIL.zip</code> 与任何资源</li>
+        <li>不替换 <code>dxgi.dll</code>，OptiScaler / 补帧照常工作</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section class="section" id="download">
+  <div class="section-head" data-reveal>
+    <div class="kicker">03 · 下载</div>
+    <h2>下载修复包</h2>
+    <p class="sub">解压到任意<b>游戏目录之外</b>的位置（例如 <code>G:\Downloads\FH6-Pascal-Fix</code>），按文档启动即可。不需要管理员权限。</p>
+  </div>
+  <div class="dl-grid">
+    <div class="dl-card" data-reveal>
+      <div class="dl-head">
+        <div>
+          <div class="dl-name">FH6-Pascal-Fix.zip</div>
+          <div class="dl-sub">v1.1 · 2027-01-01 · 10.3 MB</div>
+        </div>
+        <span class="badge good">稳定版</span>
+      </div>
+      <a class="btn btn-lg btn-block" href="downloads/FH6-Pascal-Fix.zip" download>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
+        下载 FH6-Pascal-Fix.zip
+      </a>
+      <div class="dl-meta">
+        <div><span>版本</span><b>v1.1</b></div>
+        <div><span>大小</span><b>10.3 MB</b></div>
+        <div><span>平台</span><b>Windows 10 / 11 x64</b></div>
+        <div><span>许可</span><b>MIT（代理 / DXC）</b></div>
+      </div>
+      <div class="sha">
+        <span>SHA-256</span>
+        <code id="shaText">D34E8EE3CB31CB23BEE3CF6D0E75B54DF2F2C370F43B6E8D9F59EA619940E8DE</code>
+        <button class="copy" data-copy="D34E8EE3CB31CB23BEE3CF6D0E75B54DF2F2C370F43B6E8D9F59EA619940E8DE" type="button">复制</button>
+      </div>
+      <div class="dl-links"><a href="downloads/README-zh.md" target="_blank" rel="noopener">完整使用说明 (Markdown) →</a></div>
+    </div>
+    <div class="req-card" data-reveal>
+      <h3>运行要求</h3>
+      <ul class="req">
+        <li><b>显卡</b><span>NVIDIA GeForce GTX 10 系（Pascal）：1050 Ti / 1060 / 1070 / 1080 / 1080 Ti 等</span></li>
+        <li><b>系统</b><span>Windows 10 19041+ 或 Windows 11 x64</span></li>
+        <li><b>游戏</b><span>Steam 版《Forza Horizon 6》，本包实测 forzahorizon6.exe 6.483.970.0</span></li>
+        <li><b>其他</b><span>Steam 客户端需在运行并已登录；不需要管理员权限</span></li>
+        <li><b>兼容</b><span>可与 OptiScaler、fakenvapi、DLSS Enabler、Streamline 补帧链共存</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- DOCS -->
+<section class="section alt" id="docs">
+  <div class="section-head" data-reveal>
+    <div class="kicker">04 · 文档</div>
+    <h2>三分钟安装与验证</h2>
+  </div>
+  <div class="doc-grid">
+    <div class="doc-main" data-reveal>
+      <div class="doc-step"><span class="n">1</span><div><h4>启动 Steam 并保持登录</h4><p>游戏必须通过本启动器启动；从 Steam 库里直接点“开始游戏”不会加载修复。</p></div></div>
+      <div class="doc-step"><span class="n">2</span><div><h4>解压后双击 <code>FH6PascalFix.exe</code></h4><p>看到黑窗口显示以下内容后，游戏就会正常进入：</p>
+        <div class="code-block"><button class="copy" data-copy="proxy loaded : base 0x...
+  redirect ord#101 -> proxy + 0x121B0
+  redirect ord#102 -> proxy + 0x1248A
+  redirect D3D12SerializeVersionedRootSignature -> proxy + 0x124B4
+  redirect D3D12SerializeRootSignature -> proxy + 0x124AE
+redirected   : 4 D3D12 import(s)
+process priority: HIGH
+game running. Proxy log: ...\d3d12_proxy.log" type="button">复制</button><pre><code>proxy loaded : base 0x...
+  redirect ord#101 -&gt; proxy + 0x121B0
+  redirect ord#102 -&gt; proxy + 0x1248A
+  redirect D3D12SerializeVersionedRootSignature -&gt; proxy + 0x124B4
+  redirect D3D12SerializeRootSignature -&gt; proxy + 0x124AE
+redirected   : 4 D3D12 import(s)
+process priority: HIGH
+game running. Proxy log: ...\d3d12_proxy.log</code></pre></div>
+      </div></div>
+      <div class="doc-step"><span class="n">3</span><div><h4>进游戏确认阳光与阴影恢复</h4><p>打开包内 <code>d3d12_proxy.log</code>，应出现 <code>AutoPatch: replaced 1 SV_ShadingRate load(s) with 1x1</code> 与 <code>replacement FOUND</code>。首启到标题画面即命中 8+ 个阴影遮罩着色器，进入驾驶后会补齐到 26 个（取决于画质与天气）。</p></div></div>
+      <div class="doc-step"><span class="n">4</span><div><h4>游戏不在默认路径？</h4><p>用记事本打开 <code>FH6PascalFix.ini</code>，修改 <code>GamePath=</code> 指向你的 <code>forzahorizon6.exe</code> 即可。</p></div></div>
+      <div class="doc-step"><span class="n">5</span><div><h4>卸载</h4><p>关闭游戏后，直接删除整个修复包文件夹。游戏目录自始至终没有被写入过，恢复原样。</p></div></div>
+    </div>
+    <aside class="doc-side" data-reveal>
+      <div class="side-card">
+        <h3>包里有什么</h3>
+        <ul class="files">
+          <li><code>FH6PascalFix.exe</code><span>外置启动器</span></li>
+          <li><code>FH6PascalFix.ini</code><span>游戏路径配置</span></li>
+          <li><code>d3d12.dll</code><span>修复代理</span></li>
+          <li><code>d3d12_proxy.ini</code><span>代理设置（保持默认）</span></li>
+          <li><code>dxcompiler.dll</code><span>DXC 1.9.2609.5</span></li>
+          <li><code>dxil.dll</code><span>DXC 校验器（须成对）</span></li>
+          <li><code>FH6PerfTool.exe</code><span>一键性能预设工具</span></li>
+          <li><code>使用说明.md</code><span>完整文档</span></li>
+          <li><code>source\</code><span>启动器与代理源码</span></li>
+        </ul>
+      </div>
+      <div class="side-card warn">
+        <h3>注意事项</h3>
+        <p>DXC 必须使用包内 1.9.2609.5；旧版 1.8 会报 <code>Validator version in metadata (1.9) is not supported</code> 并跳过着色器改写。</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- PERFORMANCE -->
+<section class="section" id="performance">
+  <div class="section-head" data-reveal>
+    <div class="kicker">05 · 性能</div>
+    <h2>GTX 1050 Ti 也能更稳：<span class="grad">先把基础帧拉过 30</span></h2>
+    <p class="sub">补帧只是把基础帧乘 2。基础帧在 20–30 抖动时，补帧输出就会在 40–60 间晃动；4GB 显存也容易在 1080p 输出 + 补帧缓冲下吃紧。</p>
+  </div>
+  <div class="grid-3">
+    <article class="card perf" data-reveal><div class="pnum">01</div><h3>上采样档位调到“性能 / 超级性能”</h3><p>内部渲染从约 720p 降到约 540p / 360p 再放大到 1080p，GPU 负载可省 30–45%，是提升最大的一项；或用 1600×900 分辨率。</p></article>
+    <article class="card perf" data-reveal><div class="pnum">02</div><h3>打开“动态优化”</h3><p>当前配置里 <code>UseDynamicOptimization=0</code> 是关的。打开后负载高时自动降分辨率，帧时间更稳；<code>FH6PerfTool.exe apply</code> 会一并开启。</p></article>
+    <article class="card perf" data-reveal><div class="pnum">03</div><h3>关低吃 GPU 的特效</h3><p>SSGI、SSR、反射质量、体积雾、粒子、镜头光晕、动态模糊调至最低/关。<b>阴影质量保持 ≥ 低、夜间阴影关</b>——别把阴影整体关掉，否则补丁白打。</p></article>
+    <article class="card perf" data-reveal><div class="pnum">04</div><h3>60Hz 屏 + 补帧的帧率策略</h3><p>基础帧稳定 ≥30，补帧输出就稳 60；若基础帧只有 25 左右，把游戏帧率上限设到 30（或 45），补帧 ×2 得到稳定的 60 / 90。也可关掉补帧原生 720p 跑 50–60，延迟更低。</p></article>
+    <article class="card perf" data-reveal><div class="pnum">05</div><h3>4GB 显存管理</h3><p>关掉浏览器、录屏、Steam 下载；纹理/环境流送保持低；显示分辨率降一档也能省显存，减少掉帧与卡顿。</p></article>
+    <article class="card perf" data-reveal><div class="pnum">06</div><h3>系统与驱动设置</h3><p>NVIDIA 控制面板对 <code>forzahorizon6.exe</code> 设“电源管理模式=最高性能优先”；Windows 电源计划=高性能；开启硬件加速 GPU 计划（需重启）；关游戏栏/后台录制；启动器已将进程优先级设为 HIGH。</p></article>
+  </div>
+  <div class="tool-card" data-reveal>
+    <div>
+      <h3>FH6PerfTool.exe <span class="badge">v1.1 新增</span></h3>
+      <p>修改的是游戏自己的用户画质配置（<code>%LOCALAPPDATA%\ForzaHorizon6\...\UserConfigSelections</code>，<b>不在游戏目录</b>），自动备份，可一键还原。</p>
+    </div>
+    <div class="code-block"><button class="copy" data-copy="FH6PerfTool.exe status
+FH6PerfTool.exe apply
+FH6PerfTool.exe restore" type="button">复制</button><pre><code>FH6PerfTool.exe status   <span class="c-dim"># 查看当前画质项与预设会改什么</span>
+FH6PerfTool.exe apply    <span class="c-dim"># 完全退出游戏后：备份原配置 → 应用性能预设</span>
+FH6PerfTool.exe restore  <span class="c-dim"># 从最新备份还原</span></code></pre></div>
+  </div>
+</section>
+
+<!-- VERIFIED -->
+<section class="section alt" id="verified">
+  <div class="section-head" data-reveal>
+    <div class="kicker">06 · 实测与验证</div>
+    <h2>不是“应该能行”，是<span class="grad">已经跑通</span></h2>
+  </div>
+  <div class="verify-grid">
+    <div class="verify-card" data-reveal>
+      <h3>实测环境</h3>
+      <table class="vtable">
+        <tr><th>GPU</th><td>NVIDIA GeForce GTX 1050 Ti（4GB）</td></tr>
+        <tr><th>驱动</th><td>32.0.15.8266（582.66）</td></tr>
+        <tr><th>系统</th><td>Windows 10 Pro x64 19043</td></tr>
+        <tr><th>游戏</th><td>Steam 版 Forza Horizon 6 · forzahorizon6.exe 6.483.970.0</td></tr>
+        <tr><th>结果</th><td><b class="ok">26 / 26 阴影遮罩着色器改写成功 · 0 跳过 · 26 已缓存</b></td></tr>
+      </table>
+    </div>
+    <div class="verify-card" data-reveal>
+      <h3>验证要点</h3>
+      <ul class="tick">
+        <li>首启进入标题画面，<code>AutoPatch: replaced 1 SV_ShadingRate load(s) with 1x1</code> 逐条出现，全部 <code>replacement FOUND</code>。</li>
+        <li>游戏创建的两个 D3D12 设备均成功挂钩（vtable 槽位 10 / 44 / 47）。</li>
+        <li>游戏持续运行、窗口响应正常，<code>forzahorizon6.exe</code> 文件时间戳不变。</li>
+        <li>exe 的 SHA1 与 Steam depot 清单一致：<code>eeedb1b3…4ef507</code>。</li>
+        <li>全量着色器普查：2295 个着色器全部 SM 6.6；64 个含 <code>SV_ShadingRate</code>，其中 26 个像素着色器可被本补丁命中（即全部阴影遮罩变体）。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CHANGELOG -->
+<section class="section" id="changelog">
+  <div class="section-head" data-reveal>
+    <div class="kicker">07 · 更新日志</div>
+    <h2>版本记录</h2>
+  </div>
+  <div class="timeline">
+    <div class="tl-item" data-reveal>
+      <div class="tl-date">2027-01-01</div>
+      <div class="tl-body"><h3>v1.1 <span class="badge good">当前版本</span></h3><p>外置启动器改为“正常启动 + 加载器完成后秒注入”，不挂调试器、不改入口代码；修复旧版注入方式导致游戏约 27 秒提前退出的问题。启动器自动设置进程优先级 HIGH；新增 <code>FH6PerfTool.exe</code> 性能预设工具。实测 26/26 着色器改写成功。</p></div>
+    </div>
+    <div class="tl-item" data-reveal>
+      <div class="tl-date">2027-01-01</div>
+      <div class="tl-body"><h3>v1.0</h3><p>首个可用版本：外置启动器 + 上游 d3d12 代理 v0.1.0 + DXC 1.9.2609.5；采用调试器断点 + 入口跳转壳注入。实测游戏可运行、着色器改写生效，但游戏约 27 秒后自行退出，已被 v1.1 取代。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section alt" id="faq">
+  <div class="section-head" data-reveal>
+    <div class="kicker">08 · FAQ</div>
+    <h2>常见问题</h2>
+  </div>
+  <div class="faq" data-reveal>
+    <details open><summary>会覆盖或改动游戏文件吗？</summary><p>不会。修复包只往自己的文件夹里写日志和着色器缓存；游戏目录不新增、不修改、不删除任何文件。改动只发生在游戏进程内存里（4 个 D3D12 导入指针、代理挂接的设备 vtable、内存中的着色器字节码）。实测 <code>forzahorizon6.exe</code> 的 SHA1 与 Steam 清单完全一致。</p></details>
+    <details><summary>和 OptiScaler / fakenvapi / DLSS Enabler 补帧冲突吗？</summary><p>基本不冲突。代理不碰 DXGI、<code>Present</code>、交换链、Streamline / NGX / NVAPI，只挂钩管线创建的 3 个槽位并改写读取 <code>SV_ShadingRate</code> 的像素着色器；你原有补帧链（<code>FGInput=dlssg → FGOutput=xefg</code>）照常工作。实测游戏启动时 OptiScaler、fakenvapi 正常加载。</p></details>
+    <details><summary>为什么必须用启动器，不能从 Steam 直接点开始？</summary><p>因为不能往游戏目录放 <code>d3d12.dll</code>。修复必须由启动器在游戏启动后第一时间把代理加载进进程并重定向 D3D12 导入；Steam 直接启动时游戏使用的是系统 <code>d3d12.dll</code>，补丁不会生效。</p></details>
+    <details><summary>日志显示 0 个着色器改写，怎么办？</summary><p>先确认游戏里 <code>d3d12_proxy.log</code> 出现 <code>d3d12_proxy init</code> 与 <code>D3D12CreateDevice -&gt; 0x00000000</code>；若没有，说明代理没加载成功，查看 <code>launcher.log</code>。若停在标题画面，阴影着色器可能要进入驾驶后才全部命中。</p></details>
+    <details><summary>日志报 AutoPatch skipped: DXIL validation/signing failed？</summary><p>说明 <code>dxcompiler.dll</code> / <code>dxil.dll</code> 版本不对。游戏着色器的元数据要求 DXC 1.9，必须保留包内 1.9.2609.5 的一对 DLL，不要用 Windows SDK 自带的 1.8 替换。</p></details>
+    <details><summary>更新游戏后还能用吗？</summary><p>启动器按导出名 / 序号动态解析游戏的 4 个 D3D12 导入与代理导出，对小版本更新有韧性。若游戏大改导入表或模块结构导致失败，日志会给出原因；可直接从 Steam 正常启动游戏，不受影响。</p></details>
+    <details><summary>杀毒软件 / 火绒报毒怎么办？</summary><p>启动器使用远程线程加载 DLL 与内存改写，可能被 HIPS 启发式拦截。源码在 <code>source\</code> 中可自行审计或重新编译；把修复包文件夹加入信任即可。</p></details>
+    <details><summary>怎么卸载？</summary><p>关闭游戏后删除整个修复包文件夹即可，游戏目录从未被改动。</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="f-brand">
+      <div class="brand"><svg viewBox="0 0 40 40" width="28" height="28" aria-hidden="true"><circle cx="20" cy="20" r="8" fill="#0067c0"/><g stroke="#0067c0" stroke-width="2.6" stroke-linecap="round"><path d="M20 3v5"/><path d="M20 32v5"/><path d="M3 20h5"/><path d="M32 20h5"/><path d="M8 8l3.6 3.6"/><path d="M28.4 28.4L32 32"/><path d="M32 8l-3.6 3.6"/><path d="M11.6 28.4L8 32"/></g></svg><span class="brand-text">FH6 <b>PASCAL FIX</b></span></div>
+      <p>《极限竞速：地平线6》NVIDIA Pascal（GTX 10 系）阳光与动态阴影修复 · 外置启动器版。</p>
+    </div>
+    <div class="f-col"><h4>文档</h4><a href="#how">修复原理</a><a href="#docs">安装与验证</a><a href="#performance">性能优化</a><a href="downloads/README-zh.md" target="_blank" rel="noopener">完整说明 (Markdown)</a></div>
+    <div class="f-col"><h4>下载</h4><a href="downloads/FH6-Pascal-Fix.zip" download>FH6-Pascal-Fix.zip</a><a href="#changelog">更新日志</a><a href="#faq">常见问题</a></div>
+    <div class="f-col"><h4>致谢 / 许可</h4><a href="https://github.com/Juranec/fh6-pascal-shadows-fix" target="_blank" rel="noopener">Juranec / fh6-pascal-shadows-fix</a><a href="https://github.com/QuozPowa/fh6-pascal-shadows-fix" target="_blank" rel="noopener">QuozPowa fork</a><a href="https://github.com/microsoft/DirectXShaderCompiler" target="_blank" rel="noopener">DirectX Shader Compiler</a><span>代理与 DXC 均为 MIT 许可</span></div>
+  </div>
+  <div class="footer-bottom">
+    <p>本网站与修复工具为社区项目，与 Microsoft、Turn 10 Studios、Playground Games、Steam 均无关联；Forza Horizon 是 Microsoft 的商标。使用任何 D3D12 代理 / 注入类工具前请自行评估联机与反作弊风险。</p>
+    <p>© 2027 FH6 Pascal Fix · 游戏目录零改动 · 用脚步丈量地平线</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
