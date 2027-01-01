@@ -3,6 +3,8 @@
 《极限竞速：地平线6》NVIDIA Pascal（GTX 10 系）阳光与动态阴影修复的官方网站（静态站）。
 
 - 设计：Apple 风格（干净留白、毛玻璃导航、渐变大标题、圆角卡片），纯 HTML / CSS / JS，无外部依赖
+- 字体：自托管 Inter Variable（拉丁）+ Noto Sans SC Variable（中文），位于 assets/fonts/
+- 对比图：真实游戏截图（修复前 / 修复后），来源上游项目 Juranec/fh6-pascal-shadows-fix 的实测对比图
 - 在线地址：GitHub Pages
 - 页面内容：问题说明 / 修复原理 / 下载 / 安装与验证 / 性能优化 / 实测记录 / 更新日志 / FAQ
 
